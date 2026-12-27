@@ -1,4 +1,4 @@
-# Copyright 1999-2024 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -26,6 +26,13 @@ RDEPEND="
 	!app-vim/vimtex"
 
 VIM_PLUGIN_HELPFILES="latex-suite.txt latex-suite-quickstart.txt latexhelp.txt imaps.txt"
+
+src_prepare() {
+	default
+
+	# Fix Python 3.12+ SyntaxWarning on unescaped backslash in docstring
+	sed -i '0,/"""/{s/"""/r"""/}' ftplugin/latex-suite/bibtools.py || die
+}
 
 src_compile() { :; }
 
